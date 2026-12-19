@@ -1,0 +1,21 @@
+[Unit]
+Description=CapsyncPro Django Backend (Gunicorn)
+After=network.target
+
+[Service]
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/capsyncpro/backend/capsyncpro
+EnvironmentFile=/var/www/capsyncpro/backend/capsyncpro/.env
+ExecStart=/var/www/capsyncpro/venv/bin/gunicorn \
+    --workers 3 \
+    --bind 127.0.0.1:8002 \
+    --timeout 120 \
+    --access-logfile /var/log/capsyncpro/gunicorn-access.log \
+    --error-logfile /var/log/capsyncpro/gunicorn-error.log \
+    capsyncpro.wsgi:application
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
